@@ -7,6 +7,7 @@ import { bing } from './plugins/bing'
 import { brave } from './plugins/brave'
 import { duckduckgo } from './plugins/duckduckgo'
 import { google } from './plugins/google'
+import { kagi } from './plugins/kagi'
 import type { ShadowRootContentScriptUi } from 'wxt/client'
 
 export default defineContentScript({
@@ -16,6 +17,7 @@ export default defineContentScript({
     'https://cn.bing.com/*',
     'https://search.brave.com/*',
     'https://duckduckgo.com/*',
+    'https://kagi.com/*',
     'https://www.google.com/*',
     'https://www.google.com.hk/*',
     'https://www.google.co.jp/*',
@@ -35,7 +37,7 @@ export default defineContentScript({
       if (ui) {
         ui.remove()
       }
-      const plugins: SearchPlugin[] = [google(), bing(), baidu(), duckduckgo(), brave()]
+      const plugins: SearchPlugin[] = [google(), bing(), baidu(), duckduckgo(), brave(), kagi()]
       const p = plugins.find((it) => it.match(new URL(location.href)))
       if (!p) {
         return
