@@ -1,22 +1,10 @@
 import { createSignal, For, onMount, Show } from 'solid-js'
 import { joplinDataApi } from 'joplin-api'
-import {
-  AlertCircle,
-  CheckCircle2,
-  ExternalLink,
-  Eye,
-  EyeOff,
-  LoaderCircle,
-  Monitor,
-  Moon,
-  Search,
-  Sun,
-} from 'lucide-solid'
+import { AlertCircle, CheckCircle2, ExternalLink, Eye, EyeOff, LoaderCircle, Search } from 'lucide-solid'
 import { Badge } from '$lib/components/ui/Badge'
 import { Button } from '$lib/components/ui/Button'
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '$lib/components/ui/Card'
 import { Input } from '$lib/components/ui/Input'
-import { setTheme, systemDark, theme, type ThemePreference } from '$lib/theme'
 import { cn } from '$lib/utils'
 
 type ConnectionStatus = 'idle' | 'checking' | 'connected' | 'unconfigured' | 'error'
@@ -139,16 +127,6 @@ export default function Settings() {
       setSaving(false)
     }
   }
-
-  const themeOptions: { value: ThemePreference; label: () => string; icon: typeof Sun }[] = [
-    {
-      value: 'system',
-      label: () => `System (${systemDark() ? 'Dark' : 'Light'})`,
-      icon: Monitor,
-    },
-    { value: 'light', label: () => 'Light', icon: Sun },
-    { value: 'dark', label: () => 'Dark', icon: Moon },
-  ]
 
   return (
     <div class="min-h-screen bg-background text-foreground">
@@ -348,47 +326,6 @@ export default function Settings() {
               </Button>
             </CardFooter>
           </form>
-        </Card>
-
-        <Card>
-          <CardHeader>
-            <CardTitle>Appearance</CardTitle>
-            <CardDescription>Choose how the extension settings and note preview pages look.</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <fieldset>
-              <legend class="sr-only">Color scheme</legend>
-              <div class="grid grid-cols-1 gap-2 sm:grid-cols-3">
-                <For each={themeOptions}>
-                  {(opt) => {
-                    const Icon = opt.icon
-                    const isSelected = () => theme() === opt.value
-                    return (
-                      <label
-                        class={cn(
-                          'flex cursor-pointer items-center justify-center gap-2 rounded-md border px-3 py-2.5 text-sm font-medium transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring',
-                          isSelected()
-                            ? 'border-primary bg-primary/5 text-foreground'
-                            : 'border-border bg-background text-muted-foreground hover:bg-accent hover:text-foreground',
-                        )}
-                      >
-                        <input
-                          type="radio"
-                          name="theme"
-                          value={opt.value}
-                          checked={isSelected()}
-                          onChange={() => setTheme(opt.value)}
-                          class="sr-only"
-                        />
-                        <Icon class="h-4 w-4 shrink-0" />
-                        <span>{opt.label()}</span>
-                      </label>
-                    )
-                  }}
-                </For>
-              </div>
-            </fieldset>
-          </CardContent>
         </Card>
 
         <Card>
