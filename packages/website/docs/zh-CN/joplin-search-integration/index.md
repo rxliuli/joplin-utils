@@ -17,6 +17,7 @@
 - DuckDuckGo
 - Searx
 - Brave
+- Kagi
 
 ## 常见问题
 
