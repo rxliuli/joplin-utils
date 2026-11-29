@@ -22,7 +22,7 @@ jobs:
       version: ${{ steps.get_version.outputs.version }}
       version_changed: ${{ steps.check_version.outputs.version_changed }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 2
       - name: Check for version change
@@ -48,14 +48,12 @@ jobs:
     if: ${{ needs.Version.outputs.version_changed == '1' }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v3
-        with:
-          version: 'latest'
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
       - name: Use Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: 24
           cache: 'pnpm'
       - name: Install dependencies
         run: pnpm install && pnpm setup-all
@@ -63,7 +61,8 @@ jobs:
         run: pnpm run zip && pnpm run zip:firefox
         working-directory: ${{ env.PACKAGE_PATH }}
       - name: Create Release
-        uses: softprops/action-gh-release@v2
+        if: github.event_name == 'push'
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: 'joplin-search-integration@${{ needs.Version.outputs.version }}'
           name: 'joplin-search-integration@${{ needs.Version.outputs.version }}'
