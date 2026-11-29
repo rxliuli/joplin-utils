@@ -1,6 +1,6 @@
 {
   "name": "joplin-search-integration",
-  "version": "0.12.4",
+  "version": "0.12.5",
   "private": true,
   "description": "Displays Joplin notes in search results on Google, Bing, and other engines, integrating personal notes with web searches.",
   "type": "module",
