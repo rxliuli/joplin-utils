@@ -1,5 +1,5 @@
-import { mount, unmount } from 'svelte'
-import App from './App.svelte'
+import { render as renderSolid } from 'solid-js/web'
+import App from './App'
 import type { SearchPlugin } from './plugins/plugin'
 import './app.css'
 import { baidu } from './plugins/baidu'
@@ -34,7 +34,7 @@ export default defineContentScript({
   async main(ctx) {
     const plugins: SearchPlugin[] = [google(), bing(), baidu(), duckduckgo(), brave(), kagi()]
     const observed = new Set<string>()
-    let ui: ShadowRootContentScriptUi<Record<string, any>> | undefined
+    let ui: ShadowRootContentScriptUi<() => void> | undefined
     let lastPluginName: string | undefined
     let lastQuery: string | undefined
     let renderSeq = 0
@@ -78,17 +78,10 @@ export default defineContentScript({
           return root
         },
         onMount: (container) => {
-          return mount(App, {
-            target: container,
-            props: {
-              plugin: p,
-            },
-          })
+          return renderSolid(() => <App plugin={p} />, container)
         },
-        onRemove(app) {
-          if (app) {
-            unmount(app)
-          }
+        onRemove(dispose) {
+          dispose?.()
         },
       })
       if (seq !== renderSeq) {

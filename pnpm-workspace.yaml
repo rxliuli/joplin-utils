@@ -7,3 +7,5 @@ allowBuilds:
   simple-git-hooks: true
   spawn-sync: true
   vue-demi: true
+minimumReleaseAgeExclude:
+  - lucide-solid@1.84.0
