@@ -8,7 +8,7 @@ import { brave } from './plugins/brave'
 import { duckduckgo } from './plugins/duckduckgo'
 import { google } from './plugins/google'
 import { kagi } from './plugins/kagi'
-import type { ShadowRootContentScriptUi } from 'wxt/client'
+import type { ShadowRootContentScriptUi } from 'wxt/utils/content-script-ui/shadow-root'
 
 export default defineContentScript({
   matches: [
