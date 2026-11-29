@@ -32,18 +32,44 @@ export default defineContentScript({
   ],
   cssInjectionMode: 'ui',
   async main(ctx) {
-    let ui: ShadowRootContentScriptUi<void>
-    async function render() {
-      if (ui) {
-        ui.remove()
-      }
-      const plugins: SearchPlugin[] = [google(), bing(), baidu(), duckduckgo(), brave(), kagi()]
+    const plugins: SearchPlugin[] = [google(), bing(), baidu(), duckduckgo(), brave(), kagi()]
+    const observed = new Set<string>()
+    let ui: ShadowRootContentScriptUi<Record<string, any>> | undefined
+    let lastPluginName: string | undefined
+    let lastQuery: string | undefined
+    let renderSeq = 0
+
+    async function render(force = false) {
       const p = plugins.find((it) => it.match(new URL(location.href)))
       if (!p) {
+        ui?.remove()
+        ui = undefined
+        document.querySelector('#joplin-search-integration')?.remove()
+        lastPluginName = undefined
+        lastQuery = undefined
         return
       }
-      p.observe?.(render)
-      ui = await createShadowRootUi(ctx, {
+      const query = p.getQuery()
+      if (
+        !force &&
+        p.name === lastPluginName &&
+        query === lastQuery &&
+        document.querySelector('joplin-search-plugin')
+      ) {
+        return
+      }
+      const seq = ++renderSeq
+      if (ui) {
+        ui.remove()
+        ui = undefined
+      }
+      lastPluginName = p.name
+      lastQuery = query
+      if (!observed.has(p.name)) {
+        observed.add(p.name)
+        p.observe?.(() => render(true))
+      }
+      const nextUi = await createShadowRootUi(ctx, {
         name: 'joplin-search-plugin',
         position: 'inline',
         anchor() {
@@ -52,18 +78,37 @@ export default defineContentScript({
           return root
         },
         onMount: (container) => {
-          mount(App, {
+          return mount(App, {
             target: container,
             props: {
               plugin: p,
             },
           })
         },
-        onRemove() {
-          unmount(App)
+        onRemove(app) {
+          if (app) {
+            unmount(app)
+          }
         },
       })
+      if (seq !== renderSeq) {
+        return
+      }
+      ui = nextUi
       ui.mount()
+    }
+
+    ctx.addEventListener(window, 'wxt:locationchange', () => {
+      render()
+    })
+    ctx.addEventListener(window, 'popstate', () => {
+      render()
+    })
+    const nav = (window as Window & { navigation?: EventTarget }).navigation
+    if (nav) {
+      ctx.addEventListener(nav, 'navigatesuccess', () => {
+        render()
+      })
     }
 
     render()

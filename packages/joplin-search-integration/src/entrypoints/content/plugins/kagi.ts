@@ -23,11 +23,11 @@ export function kagi(): SearchPlugin {
     },
     createRenderRoot() {
       const $rhs = (document.querySelector('.right-content-box') || createRhs()) as HTMLElement
-      if (window.getComputedStyle($rhs).display === 'none') {
-        $rhs.style.setProperty('display', 'block', 'important')
+      $rhs.style.setProperty('display', 'block', 'important')
+      const $root = $rhs.querySelector<HTMLElement>('#joplin-search-integration') ?? document.createElement('div')
+      if ($root.parentElement !== $rhs) {
+        $rhs.prepend($root)
       }
-      const $root = document.createElement('div')
-      $rhs.prepend($root)
       return $root
     },
   }
