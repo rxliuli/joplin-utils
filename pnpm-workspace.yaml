@@ -1,11 +1,11 @@
 packages:
   - 'packages/*'
+
+strictPeerDependencies: false
+
 allowBuilds:
-  '@sveltejs/kit': true
   dtrace-provider: true
   esbuild: true
   simple-git-hooks: true
   spawn-sync: true
   vue-demi: true
-minimumReleaseAgeExclude:
-  - lucide-solid@1.84.0

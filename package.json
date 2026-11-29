@@ -3,11 +3,19 @@
   "private": true,
   "license": "MIT",
   "scripts": {
-    "postinstall": "npx simple-git-hooks",
+    "postinstall": "simple-git-hooks",
     "setup-all": "pnpm -r run setup",
-    "clean-all": "pnpx rimraf **/node_modules **/dist"
+    "clean-all": "rimraf --glob \"**/node_modules\" \"**/dist\""
   },
-  "prettier": "@liuli-util/prettier-standard-config",
+  "prettier": {
+    "tabWidth": 2,
+    "printWidth": 120,
+    "semi": false,
+    "singleQuote": true,
+    "trailingComma": "all",
+    "arrowParens": "always",
+    "endOfLine": "lf"
+  },
   "commitlint": {
     "extends": [
       "@commitlint/config-conventional"
@@ -15,18 +23,16 @@
   },
   "lint-staged": {
     "*.{ts,tsx,js,jsx,css,md,json}": [
-      "prettier --write",
-      "git add"
+      "prettier --write"
     ]
   },
   "devDependencies": {
-    "@commitlint/cli": "^17.1.2",
-    "@commitlint/config-conventional": "^17.1.0",
-    "@liuli-util/prettier-standard-config": "^0.3.0",
-    "lint-staged": "^13.0.3",
-    "prettier": "^2.7.1",
-    "rimraf": "^3.0.2",
-    "simple-git-hooks": "^2.8.0",
+    "@commitlint/cli": "^21.2.4",
+    "@commitlint/config-conventional": "^21.2.4",
+    "lint-staged": "^17.6.3",
+    "prettier": "^3.10.1",
+    "rimraf": "^6.1.4",
+    "simple-git-hooks": "^2.14.0",
     "typedoc-plugin-markdown": "^4.4.1"
   },
   "simple-git-hooks": {

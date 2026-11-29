@@ -1,6 +1,6 @@
 export function detectBackground() {
   const bodyBgColor = window.getComputedStyle(document.body).backgroundColor
-  const [r, g, b] = bodyBgColor.match(/\d+/g)!.map(Number)
+  const [r = 0, g = 0, b = 0] = bodyBgColor.match(/\d+/g)?.map(Number) ?? []
   const brightness = (r * 299 + g * 587 + b * 114) / 1000
   return brightness !== 0 && brightness < 128
 }
@@ -31,7 +31,7 @@ export function detectTheme() {
     const color = style.color
     const bgColor = style.backgroundColor
     if (color && bgColor) {
-      const [r, g, b] = color.match(/\d+/g)!.map(Number)
+      const [r = 0, g = 0, b = 0] = color.match(/\d+/g)?.map(Number) ?? []
       const brightness = (r * 299 + g * 587 + b * 114) / 1000
       if (brightness !== 0 && brightness < 128) darkElements++
     }

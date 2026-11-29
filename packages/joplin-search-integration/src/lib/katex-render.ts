@@ -23,10 +23,10 @@ export function processLatex(textNodes: Element[], md: string): void {
         md.slice(node.position.start.offset, node.position.start.offset + 2) === '$$'
       ) {
         node.tagName = 'div'
-        node.properties = { className: 'katex-block' }
+        node.properties = { className: ['katex-block'] }
       } else {
         node.tagName = 'span'
-        node.properties = { className: 'katex-inline' }
+        node.properties = { className: ['katex-inline'] }
       }
       node.children[0] = { type: 'raw', value: renderedLatex }
     }

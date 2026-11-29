@@ -36,7 +36,7 @@ export default defineConfig({
   },
   vite() {
     return {
-      plugins: [tailwindcss()] as any,
+      plugins: [tailwindcss()],
       resolve: {
         alias: {
           $lib: path.resolve('./src/lib'),
