@@ -5,39 +5,24 @@
   "scripts": {
     "postinstall": "simple-git-hooks",
     "setup-all": "pnpm -r run setup",
-    "clean-all": "rimraf --glob \"**/node_modules\" \"**/dist\""
-  },
-  "prettier": {
-    "tabWidth": 2,
-    "printWidth": 120,
-    "semi": false,
-    "singleQuote": true,
-    "trailingComma": "all",
-    "arrowParens": "always",
-    "endOfLine": "lf"
-  },
-  "commitlint": {
-    "extends": [
-      "@commitlint/config-conventional"
-    ]
-  },
-  "lint-staged": {
-    "*.{ts,tsx,js,jsx,css,md,json}": [
-      "prettier --write"
-    ]
+    "clean-all": "rimraf --glob \"**/node_modules\" \"**/dist\"",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check"
   },
   "devDependencies": {
-    "@commitlint/cli": "^21.2.4",
-    "@commitlint/config-conventional": "^21.2.4",
     "lint-staged": "^17.6.3",
-    "prettier": "^3.10.1",
+    "oxfmt": "^0.80.0",
     "rimraf": "^6.1.4",
     "simple-git-hooks": "^2.14.0",
     "typedoc-plugin-markdown": "^4.4.1"
   },
   "simple-git-hooks": {
-    "pre-commit": "pnpm lint-staged",
-    "commit-msg": "pnpm commitlint --edit $1"
+    "pre-commit": "pnpm lint-staged"
+  },
+  "lint-staged": {
+    "*.{ts,tsx,js,jsx,css,html,md,json,jsonc,yml,yaml}": [
+      "oxfmt --no-error-on-unmatched-pattern"
+    ]
   },
   "packageManager": "pnpm@12.23.0"
 }

@@ -7,4 +7,4 @@ for (const file of files) {
   await fs.move(file, file.replace('api', 'src'), { overwrite: true })
 }
 await fs.remove('./api')
-await $`pnpm prettier --write src`
+await $`pnpm oxfmt src`

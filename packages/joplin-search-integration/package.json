@@ -1,9 +1,9 @@
 {
   "name": "joplin-search-integration",
+  "version": "0.12.4",
+  "private": true,
   "description": "Displays Joplin notes in search results on Google, Bing, and other engines, integrating personal notes with web searches.",
   "type": "module",
-  "private": true,
-  "version": "0.12.4",
   "scripts": {
     "dev": "wxt",
     "dev:firefox": "wxt -b firefox",
@@ -12,21 +12,6 @@
     "zip": "wxt zip",
     "zip:firefox": "wxt zip -b firefox",
     "check": "tsc --noEmit"
-  },
-  "devDependencies": {
-    "@extport/wxt": "^0.0.15",
-    "@tailwindcss/vite": "^4.3.5",
-    "@types/hast": "^3.0.5",
-    "@types/node": "^26.6.11",
-    "@webext-core/messaging": "^4.0.2",
-    "@wxt-dev/module-solid": "^1.1.4",
-    "clsx": "^2.1.1",
-    "joplin-api": "workspace:^",
-    "minimatch": "^11.0.9",
-    "tailwind-merge": "^3.7.1",
-    "tailwindcss": "^4.3.5",
-    "typescript": "^7.0.2",
-    "wxt": "^0.21.5"
   },
   "dependencies": {
     "@extport/sdk": "^0.0.11",
@@ -42,5 +27,20 @@
     "micromark-extension-math": "^3.1.0",
     "solid-js": "^1.9.20",
     "unist-util-select": "^5.1.0"
+  },
+  "devDependencies": {
+    "@extport/wxt": "^0.0.15",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/hast": "^3.0.5",
+    "@types/node": "^26.6.11",
+    "@webext-core/messaging": "^4.0.2",
+    "@wxt-dev/module-solid": "^1.1.4",
+    "clsx": "^2.1.1",
+    "joplin-api": "workspace:^",
+    "minimatch": "^11.0.9",
+    "tailwind-merge": "^3.7.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "wxt": "^0.21.5"
   }
 }
