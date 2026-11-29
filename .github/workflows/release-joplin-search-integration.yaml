@@ -69,6 +69,15 @@ jobs:
           store: chrome
           api-key: ${{ secrets.EXTPORT_API_KEY }}
 
+      - name: Push to Edge Add-ons
+        uses: extport-dev/actions/push@v1
+        with:
+          working-directory: ${{ env.DIRECTORY }}
+          # Edge is Chromium-based — extport falls back to the chrome zip
+          # when no dedicated edge one was built.
+          store: edge
+          api-key: ${{ secrets.EXTPORT_API_KEY }}
+
       - name: Push to Firefox AMO
         uses: extport-dev/actions/push@v1
         with:
