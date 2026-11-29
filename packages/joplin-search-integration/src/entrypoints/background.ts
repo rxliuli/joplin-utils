@@ -84,6 +84,7 @@ export default defineBackground(() => {
       })
     }
   })
+  ;(browser.action ?? browser.browserAction).onClicked.addListener(openSettings)
   onMessage('search', (ev) => search(ev.data))
   onMessage('openNote', (ev) => openNote(ev.data))
   onMessage('openSettings', openSettings)
