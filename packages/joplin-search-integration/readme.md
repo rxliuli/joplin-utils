@@ -17,6 +17,7 @@ Currently supported search engines include
 - DuckDuckGo
 - Searx
 - MetaGer
+- Kagi
 
 ## FAQ
 
