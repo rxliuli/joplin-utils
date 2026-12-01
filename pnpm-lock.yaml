@@ -443,8 +443,8 @@ importers:
   packages/joplin-search-integration:
     dependencies:
       '@extport/sdk':
-        specifier: ^0.0.11
-        version: 0.0.11(react@18.3.1)
+        specifier: ^0.0.12
+        version: 0.0.12(react@18.3.1)
       '@tailwindcss/typography':
         specifier: ^0.5.20
         version: 0.5.20(tailwindcss@4.3.5)
@@ -484,7 +484,7 @@ importers:
     devDependencies:
       '@extport/wxt':
         specifier: ^0.0.15
-        version: 0.0.15(@extport/sdk@0.0.11(react@18.3.1))(wxt@0.21.5(eslint@8.57.0(supports-color@8.1.1))(rollup@4.25.0)(typescript@7.0.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.27.7)(jiti@2.7.0)(less@4.2.0)(terser@5.31.3)(yaml@2.9.1)))
+        version: 0.0.15(@extport/sdk@0.0.12(react@18.3.1))(wxt@0.21.5(eslint@8.57.0(supports-color@8.1.1))(rollup@4.25.0)(typescript@7.0.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.27.7)(jiti@2.7.0)(less@4.2.0)(terser@5.31.3)(yaml@2.9.1)))
       '@tailwindcss/vite':
         specifier: ^4.3.5
         version: 4.3.5(vite@8.4.0(@types/node@26.6.11)(esbuild@0.27.7)(jiti@2.7.0)(less@4.2.0)(terser@5.31.3)(yaml@2.9.1))
@@ -1606,8 +1606,8 @@ packages:
     resolution: {integrity: sha512-Ys+3g2TaW7gADOJzPt83SJtCDhMjndcDMFVQ/Tj9iA1BfJzFKD9mAUXT3OenpuPHbI6P/myECxRJrofUsDx/5g==}
     engines: {node: ^12.22.0 || ^14.17.0 || >=16.0.0}
 
-  '@extport/sdk@0.0.11':
-    resolution: {integrity: sha512-lxr3Go8NMxFEd9vZrj++SDW3QM4E+bzaCieQ+Qz7ybcYwS02SBggdWoR040RJx5gSQeSlMZ84c5xF0BdUHrhMA==}
+  '@extport/sdk@0.0.12':
+    resolution: {integrity: sha512-hNx+1UHzzH6mo570iadPoKzHheNSXecRZ7SZFxjYGTVLYn2hlxbNCpHVIbFqCEpI2vVPnA6tKxAk3l+zglU7Ng==}
     peerDependencies:
       react: '>=18'
     peerDependenciesMeta:
@@ -8629,17 +8629,17 @@ snapshots:
 
   '@eslint/js@8.57.0': {}
 
-  '@extport/sdk@0.0.11(react@18.3.1)':
+  '@extport/sdk@0.0.12(react@18.3.1)':
     dependencies:
       idb-keyval: 6.3.0
     optionalDependencies:
       react: 18.3.1
 
-  '@extport/wxt@0.0.15(@extport/sdk@0.0.11(react@18.3.1))(wxt@0.21.5(eslint@8.57.0(supports-color@8.1.1))(rollup@4.25.0)(typescript@7.0.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.27.7)(jiti@2.7.0)(less@4.2.0)(terser@5.31.3)(yaml@2.9.1)))':
+  '@extport/wxt@0.0.15(@extport/sdk@0.0.12(react@18.3.1))(wxt@0.21.5(eslint@8.57.0(supports-color@8.1.1))(rollup@4.25.0)(typescript@7.0.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.27.7)(jiti@2.7.0)(less@4.2.0)(terser@5.31.3)(yaml@2.9.1)))':
     dependencies:
       wxt: 0.21.5(eslint@8.57.0(supports-color@8.1.1))(rollup@4.25.0)(typescript@7.0.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.27.7)(jiti@2.7.0)(less@4.2.0)(terser@5.31.3)(yaml@2.9.1))
     optionalDependencies:
-      '@extport/sdk': 0.0.11(react@18.3.1)
+      '@extport/sdk': 0.0.12(react@18.3.1)
 
   '@floating-ui/core@1.6.9':
     dependencies:
