@@ -483,8 +483,8 @@ importers:
         version: 5.1.0
     devDependencies:
       '@extport/wxt':
-        specifier: ^0.0.19
-        version: 0.0.19(@extport/sdk@0.0.13(react@18.3.1))(wxt@0.21.5(eslint@8.57.0(supports-color@8.1.1))(rollup@4.25.0)(typescript@7.0.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.27.7)(jiti@2.7.0)(less@4.2.0)(terser@5.31.3)(yaml@2.9.1)))
+        specifier: ^0.0.20
+        version: 0.0.20(@extport/sdk@0.0.13(react@18.3.1))(wxt@0.21.5(eslint@8.57.0(supports-color@8.1.1))(rollup@4.25.0)(typescript@7.0.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.27.7)(jiti@2.7.0)(less@4.2.0)(terser@5.31.3)(yaml@2.9.1)))
       '@tailwindcss/vite':
         specifier: ^4.3.5
         version: 4.3.5(vite@8.4.0(@types/node@26.6.11)(esbuild@0.27.7)(jiti@2.7.0)(less@4.2.0)(terser@5.31.3)(yaml@2.9.1))
@@ -1614,8 +1614,8 @@ packages:
       react:
         optional: true
 
-  '@extport/wxt@0.0.19':
-    resolution: {integrity: sha512-o4MBiKkx60BaiHwwNrEsgVj7nmCOb9Ohktygz0poQuImkxs4t+CR3KXQTO93xvF9nSl0YKnHHTyjNZokWmrTlA==}
+  '@extport/wxt@0.0.20':
+    resolution: {integrity: sha512-h/QRtjbgf2ENdZsDrqIHh3v6WB9xxTlgBOlH+/ZqPS3Qz5EuLbK1nH1yAgWcIrZqBgyHOpLApwHDx/21/loz4Q==}
     engines: {node: '>=18'}
     peerDependencies:
       '@extport/sdk': '>=0.0.5'
@@ -8635,7 +8635,7 @@ snapshots:
     optionalDependencies:
       react: 18.3.1
 
-  '@extport/wxt@0.0.19(@extport/sdk@0.0.13(react@18.3.1))(wxt@0.21.5(eslint@8.57.0(supports-color@8.1.1))(rollup@4.25.0)(typescript@7.0.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.27.7)(jiti@2.7.0)(less@4.2.0)(terser@5.31.3)(yaml@2.9.1)))':
+  '@extport/wxt@0.0.20(@extport/sdk@0.0.13(react@18.3.1))(wxt@0.21.5(eslint@8.57.0(supports-color@8.1.1))(rollup@4.25.0)(typescript@7.0.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.27.7)(jiti@2.7.0)(less@4.2.0)(terser@5.31.3)(yaml@2.9.1)))':
     dependencies:
       wxt: 0.21.5(eslint@8.57.0(supports-color@8.1.1))(rollup@4.25.0)(typescript@7.0.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.27.7)(jiti@2.7.0)(less@4.2.0)(terser@5.31.3)(yaml@2.9.1))
     optionalDependencies:
