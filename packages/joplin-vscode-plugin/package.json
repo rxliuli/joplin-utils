@@ -1,19 +1,24 @@
 {
   "name": "joplin-vscode-plugin",
+  "displayName": "joplin-vscode-plugin",
   "version": "1.7.4",
   "description": "%package.description%",
+  "categories": [
+    "Notebooks"
+  ],
   "homepage": "https://joplin-utils.rxliuli.com/zh/joplin-vscode-plugin/",
   "repository": {
     "type": "git",
     "url": "https://github.com/rxliuli/joplin-utils/tree/master/apps/joplin-vscode-plugin"
   },
+  "publisher": "rxliuli",
   "main": "./dist/extension.js",
   "scripts": {
     "build": "tsup",
     "dev": "tsup --watch",
     "analyze": "tsup --metafile --splitting && esbuild-visualizer --metadata ./dist/metafile-cjs.json",
     "release": "pnpm build && vsce package --no-dependencies",
-    "setup": "i18next-dts-gen -i src/i18n/"
+    "init": "i18next-dts-gen -i src/i18n/"
   },
   "devDependencies": {
     "@jimp/custom": "^0.22.12",
@@ -55,17 +60,6 @@
     "which": "^4.0.0",
     "winston": "^3.8.2"
   },
-  "engines": {
-    "vscode": "^1.71.0"
-  },
-  "activationEvents": [
-    "onView:joplin",
-    "onUri",
-    "onCommand:joplin.search"
-  ],
-  "categories": [
-    "Notebooks"
-  ],
   "contributes": {
     "viewsContainers": {
       "activitybar": [
@@ -488,12 +482,18 @@
       "definitionProvider": "true"
     }
   },
-  "displayName": "joplin-vscode-plugin",
+  "activationEvents": [
+    "onCommand:joplin.search",
+    "onUri",
+    "onView:joplin"
+  ],
   "extensionKind": [
     "ui"
   ],
   "icon": "resources/icon.png",
-  "publisher": "rxliuli",
+  "engines": {
+    "vscode": "^1.71.0"
+  },
   "sync": [
     "jest"
   ]

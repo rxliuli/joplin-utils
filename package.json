@@ -4,7 +4,7 @@
   "license": "MIT",
   "scripts": {
     "postinstall": "simple-git-hooks",
-    "setup-all": "pnpm -r run setup",
+    "init-all": "pnpm -r run init",
     "clean-all": "rimraf --glob \"**/node_modules\" \"**/dist\"",
     "format": "oxfmt",
     "format:check": "oxfmt --check"
@@ -23,6 +23,9 @@
     "*.{ts,tsx,js,jsx,css,html,md,json,jsonc,yml,yaml}": [
       "oxfmt --no-error-on-unmatched-pattern"
     ]
+  },
+  "engines": {
+    "node": ">=22"
   },
   "packageManager": "pnpm@12.23.0"
 }

@@ -15,7 +15,6 @@
 - Bing
 - Baidu
 - DuckDuckGo
-- Searx
 - Brave
 - Kagi
 
@@ -51,8 +50,29 @@ Firefox
 
 ## 贡献
 
-如果你希望添加新的搜索引擎支持，可以提出 issue，或者 fork 后修改提 PR（非常简单
-）
+如果你希望添加新的搜索引擎支持，可以提出 issue，或者 fork 仓库后修改提 PR：
 
-1. 在 manifest.json 添加匹配的搜索引擎的 url
-2. 实现 BaseSearchEngineAdapter 接口
+### 开发环境搭建
+
+需要 **Node.js `>= 22`** 与 **pnpm `12`**。在仓库根目录执行：
+
+```bash
+pnpm install
+pnpm init-all
+```
+
+随后进入 `packages/joplin-search-integration` 启动开发服务器：
+
+```bash
+pnpm dev         # Chrome -> 在 chrome://extensions 手动加载 .output/chrome-mv3-dev
+pnpm dev:firefox # Firefox -> 在 about:debugging 临时载入 .output/firefox-mv2-dev/manifest.json
+```
+
+### 添加新搜索引擎
+
+1. 在 `src/entrypoints/content/plugins/<engine>.ts` 中实现 `SearchPlugin` 接口（定义见 `src/entrypoints/content/plugins/plugin.ts`）。
+2. 在 `src/entrypoints/content/index.tsx` 中添加匹配 URL 规则到 `matches`，并注册新插件到 `plugins` 数组。
+3. 在 `src/entrypoints/options/views/Settings.tsx` 的 `SUPPORTED_ENGINES` 中添加该搜索引擎名称。
+4. 更新文档中的支持列表，并运行 `pnpm check` 和 `pnpm build` 验证。
+
+完整的本地开发与 Joplin Web Clipper 联调说明请参见 [`packages/joplin-search-integration/readme.zh-cn.md`](https://github.com/rxliuli/joplin-utils/blob/master/packages/joplin-search-integration/readme.zh-cn.md#%E5%BC%80%E5%8F%91)。

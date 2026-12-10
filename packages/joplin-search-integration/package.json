@@ -5,6 +5,7 @@
   "description": "Displays Joplin notes in search results on Google, Bing, and other engines, integrating personal notes with web searches.",
   "type": "module",
   "scripts": {
+    "init": "wxt prepare",
     "dev": "wxt",
     "dev:firefox": "wxt -b firefox",
     "build": "wxt build",

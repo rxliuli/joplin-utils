@@ -2,12 +2,15 @@
   "name": "joplin-api",
   "version": "1.0.0",
   "description": "joplin data api",
-  "license": "mit",
   "homepage": "https://joplin-utils.rxliuli.com/en-US/api/joplin-api/",
+  "license": "mit",
   "repository": {
     "type": "git",
     "url": "https://github.com/rxliuli/joplin-utils/tree/master/packages/joplin-api"
   },
+  "files": [
+    "dist"
+  ],
   "type": "module",
   "exports": {
     ".": {
@@ -15,9 +18,10 @@
       "types": "./dist/index.d.ts"
     }
   },
-  "files": [
-    "dist"
-  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
   "scripts": {
     "build": "vite build",
     "dev": "vite build --watch",
@@ -25,7 +29,7 @@
     "docs-deploy": "pnpm docs-build && gh-pages -d docs -e /api/joplin-api --add",
     "docs-dev": "pnpm docs-build && live-server docs",
     "prepublishOnly": "pnpm build",
-    "setup": "pnpm build",
+    "init": "pnpm build",
     "test": "vitest run"
   },
   "dependencies": {
@@ -48,10 +52,6 @@
     "typescript": "^5.5.4",
     "vite": "^5.2.12",
     "vitest": "^2.1.8"
-  },
-  "publishConfig": {
-    "access": "public",
-    "registry": "https://registry.npmjs.org/"
   },
   "deploy": {
     "type": "gh-pages",

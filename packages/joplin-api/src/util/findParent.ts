@@ -23,5 +23,5 @@ export function findParent<T extends (dir: string) => boolean | Promise<boolean>
     return findParent(parent, predicate as any)
   }
 
-  return res instanceof Promise ? res.then(f) : (f(res) as any)
+  return (res instanceof Promise ? res.then(f) : f(res)) as any
 }

@@ -42,7 +42,7 @@ jobs:
           node-version: 24
           cache: 'pnpm'
       - name: Install dependencies
-        run: pnpm install && pnpm setup-all
+        run: pnpm install && pnpm init-all
       - name: Zip extensions
         run: |
           cd ${{ env.DIRECTORY }}

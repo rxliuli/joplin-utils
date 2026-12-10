@@ -15,7 +15,6 @@ Currently supported search engines include:
 - Bing
 - Baidu
 - DuckDuckGo
-- Searx
 - Brave
 - Kagi
 
@@ -49,7 +48,29 @@ Firefox
 
 ## Contribute
 
-If you want to add support for a new search engine, you can raise an issue or fork and submit a PR (it's very simple).
+If you want to add support for a new search engine, you can open an issue or fork the repository and submit a PR:
 
-1. Add the URL of the matching search engine in the manifest.json.
-2. Implement the BaseSearchEngineAdapter interface.
+### Development Setup
+
+Requires **Node.js `>= 22`** and **pnpm `12`**. Run the following from the repository root:
+
+```bash
+pnpm install
+pnpm init-all
+```
+
+Then start the extension dev server inside `packages/joplin-search-integration`:
+
+```bash
+pnpm dev         # Chrome -> load .output/chrome-mv3-dev via chrome://extensions
+pnpm dev:firefox # Firefox -> load .output/firefox-mv2-dev/manifest.json via about:debugging
+```
+
+### Adding a New Search Engine
+
+1. Create a new plugin in `src/entrypoints/content/plugins/<engine>.ts` implementing the `SearchPlugin` interface (`src/entrypoints/content/plugins/plugin.ts`).
+2. Add the matching URL pattern(s) to `matches` and register your plugin in `src/entrypoints/content/index.tsx`.
+3. Add the search engine name to `SUPPORTED_ENGINES` in `src/entrypoints/options/views/Settings.tsx`.
+4. Update the supported search engines list in the docs and run `pnpm check` and `pnpm build` to verify.
+
+For full local setup details (loading unpacked extensions and connecting to Joplin Web Clipper), see [`packages/joplin-search-integration/readme.md`](https://github.com/rxliuli/joplin-utils/blob/master/packages/joplin-search-integration/readme.md#development).

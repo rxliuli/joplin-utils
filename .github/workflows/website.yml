@@ -41,7 +41,7 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v6
       - name: Install dependencies
-        run: pnpm i && pnpm setup-all
+        run: pnpm i && pnpm init-all
       - name: Build
         run: |
           pnpm -F @joplin-utils/website build
