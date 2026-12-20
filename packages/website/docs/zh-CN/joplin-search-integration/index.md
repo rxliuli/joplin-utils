@@ -17,6 +17,7 @@
 - DuckDuckGo
 - Brave
 - Kagi
+- Ecosia
 
 ## 常见问题
 

@@ -17,6 +17,7 @@ Currently supported search engines include:
 - DuckDuckGo
 - Brave
 - Kagi
+- Ecosia
 
 ## FAQ
 

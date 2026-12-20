@@ -29,6 +29,7 @@ export default defineContentScript({
     'https://www.google.es/*',
     'https://www.google.ru/*',
     'https://www.google.cn/*',
+    'https:/www.ecosia.org/*',
   ],
   cssInjectionMode: 'ui',
   async main(ctx) {
