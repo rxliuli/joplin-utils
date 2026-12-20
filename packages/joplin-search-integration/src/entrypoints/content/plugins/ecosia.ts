@@ -5,13 +5,13 @@ export function ecosia(): SearchPlugin {
   return {
     name: 'ecosia',
     match(url) {
-      return url.origin === 'https://ecosia.org' && !!url.searchParams.get('q')
+      return url.origin === 'https://www.ecosia.org' && !!url.searchParams.get('q')
     },
     getQuery() {
       return getSearchQuery(['q'])
     },
     createRenderRoot() {
-      const $rhs = document.querySelector('[data-testid="sidebar"]')
+      const $rhs = document.querySelector('[data-test-id="sidebar"]')
       if ($rhs === null) {
         throw new Error("Don't find render root")
       }
