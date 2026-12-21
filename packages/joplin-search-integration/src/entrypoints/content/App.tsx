@@ -11,9 +11,7 @@ export default function App(props: Props) {
   const [list, setList] = createSignal<SearchNote[]>([])
 
   onMount(() => {
-    // Ecosia fails because of the transparent body background,
-    // so detectBackground() fails. Check the html.dark class instead.
-    if (detectBackground() || document.documentElement.classList.contains('dark')) {
+    if (detectBackground()) {
       document.querySelector('joplin-search-plugin')?.shadowRoot?.querySelector('html')?.classList.add('dark')
     }
 
