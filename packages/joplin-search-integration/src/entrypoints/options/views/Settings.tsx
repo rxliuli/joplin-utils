@@ -11,7 +11,7 @@ type ConnectionStatus = 'idle' | 'checking' | 'connected' | 'unconfigured' | 'er
 
 const DEFAULT_BASE_URL = 'http://localhost:41184'
 
-const SUPPORTED_ENGINES = ['Google', 'Bing', 'Baidu', 'DuckDuckGo', 'Brave', 'Kagi']
+const SUPPORTED_ENGINES = ['Google', 'Bing', 'Baidu', 'DuckDuckGo', 'Brave', 'Kagi', 'Ecosia']
 
 export default function Settings() {
   const [baseUrl, setBaseUrl] = createSignal(DEFAULT_BASE_URL)

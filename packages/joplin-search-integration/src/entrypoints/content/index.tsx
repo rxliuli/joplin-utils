@@ -8,6 +8,7 @@ import { brave } from './plugins/brave'
 import { duckduckgo } from './plugins/duckduckgo'
 import { google } from './plugins/google'
 import { kagi } from './plugins/kagi'
+import { ecosia } from './plugins/ecosia'
 import type { ShadowRootContentScriptUi } from 'wxt/utils/content-script-ui/shadow-root'
 
 export default defineContentScript({
@@ -18,6 +19,7 @@ export default defineContentScript({
     'https://search.brave.com/*',
     'https://duckduckgo.com/*',
     'https://kagi.com/*',
+    'https://www.ecosia.org/*',
     'https://www.google.com/*',
     'https://www.google.com.hk/*',
     'https://www.google.co.jp/*',
@@ -32,7 +34,7 @@ export default defineContentScript({
   ],
   cssInjectionMode: 'ui',
   async main(ctx) {
-    const plugins: SearchPlugin[] = [google(), bing(), baidu(), duckduckgo(), brave(), kagi()]
+    const plugins: SearchPlugin[] = [google(), bing(), baidu(), duckduckgo(), brave(), kagi(), ecosia()]
     const observed = new Set<string>()
     let ui: ShadowRootContentScriptUi<() => void> | undefined
     let lastPluginName: string | undefined

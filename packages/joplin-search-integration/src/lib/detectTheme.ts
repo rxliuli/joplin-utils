@@ -2,7 +2,9 @@ export function detectBackground() {
   const bodyBgColor = window.getComputedStyle(document.body).backgroundColor
   const [r = 0, g = 0, b = 0] = bodyBgColor.match(/\d+/g)?.map(Number) ?? []
   const brightness = (r * 299 + g * 587 + b * 114) / 1000
-  return brightness !== 0 && brightness < 128
+  const brightnessBool = brightness !== 0 && brightness < 128
+  // Fallback for Ecosia: style <html> instead of <body>
+  return brightnessBool || document.documentElement.classList.contains('dark')
 }
 
 export function detectTheme() {
