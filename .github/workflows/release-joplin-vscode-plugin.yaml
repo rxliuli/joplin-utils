@@ -1,0 +1,63 @@
+env:
+  DIRECTORY: packages/joplin-vscode-plugin
+  PROJECT_NAME: joplin-vscode-plugin
+
+name: Release joplin-vscode-plugin
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'packages/joplin-vscode-plugin/package.json'
+
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      changed: ${{ steps.version.outputs.changed }}
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+      - name: Check version change
+        id: version
+        uses: rxliuli/version-check@v1
+        with:
+          file: ${{ env.DIRECTORY }}/package.json
+
+  release:
+    permissions:
+      contents: write
+      id-token: write
+    needs: version
+    if: needs.version.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: 'pnpm'
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile && pnpm init-all
+      - name: Build and package VSIX
+        working-directory: ${{ env.DIRECTORY }}
+        run: |
+          pnpm build
+          npx --yes @vscode/vsce@^4.1.1 package --no-dependencies
+      - name: Publish to Visual Studio Marketplace
+        working-directory: ${{ env.DIRECTORY }}
+        run: npx --yes @vscode/vsce@^4.1.1 publish --oidc --packagePath "${{ env.PROJECT_NAME }}-${{ needs.version.outputs.version }}.vsix"
+      - name: Create Release
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: '${{ env.PROJECT_NAME }}@${{ needs.version.outputs.version }}'
+          name: '${{ env.PROJECT_NAME }}@${{ needs.version.outputs.version }}'
+          draft: false
+          prerelease: false
+          files: |
+            ${{ env.DIRECTORY }}/${{ env.PROJECT_NAME }}-${{ needs.version.outputs.version }}.vsix
