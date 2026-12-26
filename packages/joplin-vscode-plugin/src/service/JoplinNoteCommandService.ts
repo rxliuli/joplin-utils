@@ -146,8 +146,8 @@ export class JoplinNoteCommandService {
             folderOrNote.type_ === TypeEnum.Folder
               ? 'folder'
               : (folderOrNote as JoplinListNote).is_todo
-              ? 'todo'
-              : 'note',
+                ? 'todo'
+                : 'note',
           ),
           title: folderOrNote.title,
         }),
@@ -326,7 +326,7 @@ export class JoplinNoteCommandService {
     if (!noteId) {
       return
     }
-    await Promise.all([this.focus(noteId), this.refreshResource(noteId)])
+    await this.focus(noteId)
   }
 
   async showResources(fileName?: string) {
@@ -347,10 +347,6 @@ export class JoplinNoteCommandService {
       return
     }
     await this.handlerService.openResource(selectItem.resourceId)
-  }
-
-  private async refreshResource(noteId: string) {
-    console.log('refreshResource: ', noteId, this.config)
   }
 
   private async focus(noteId: string) {
@@ -410,7 +406,7 @@ export class JoplinNoteCommandService {
         ({
           label: item.title,
           id: item.id,
-        } as vscode.QuickPickItem & { id: string }),
+        }) as vscode.QuickPickItem & { id: string },
     )
     const selectItemList = await vscode.window.showQuickPick(list, {
       canPickMany: true,
