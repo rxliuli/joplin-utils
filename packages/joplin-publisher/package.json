@@ -15,6 +15,7 @@
     "init": "pnpm build",
     "dev": "jpl",
     "build": "jpl build",
+    "test": "vitest run",
     "prepublishOnly": "pnpm build"
   },
   "devDependencies": {
@@ -31,6 +32,7 @@
     "jpl-vite": "workspace:^",
     "lodash-es": "^4.17.21",
     "typescript": "^5.8.3",
+    "vitest": "^2.1.8",
     "winston": "^3.17.0"
   }
 }

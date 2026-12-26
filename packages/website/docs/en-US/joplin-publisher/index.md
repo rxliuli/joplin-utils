@@ -34,6 +34,52 @@ Wait for a couple of minutes, then you can visit `<github username>.github.io` t
 
 You can continue to add the blog tag to notes you wish to publish, then run **Publish to GitHub** again, which will update the notes on the website.
 
+## Customizing Title, Tags, and Categories
+
+By default, published metadata comes directly from Joplin:
+
+| Field      | Source                                                           |
+| ---------- | ---------------------------------------------------------------- |
+| Title      | Note title (leading `# ` is stripped)                            |
+| Tags       | All note tags excluding the publish trigger tag (default `blog`) |
+| Categories | Notebook hierarchy path containing the note                      |
+| Dates      | Note creation and last update timestamps                         |
+
+If you want a note to use a different title, tags, or categories on your blog, add a directive block in the **note body**:
+
+```markdown
+<!-- publish
+title: OpenGL Basics: Coordinate Systems and Transforms
+tags: [OpenGL, Graphics]
+categories:
+  - Tech
+  - Graphics
+-->
+```
+
+Because the directive uses an HTML comment, it stays hidden in Joplin's preview and is automatically removed before publishing.
+
+### Fields
+
+| Field        | Required | Description                                                                  |
+| ------------ | -------- | ---------------------------------------------------------------------------- |
+| `title`      | No       | Published post title; falls back to the Joplin note title when omitted       |
+| `tags`       | No       | Published post tags; falls back to the Joplin note tags when omitted         |
+| `categories` | No       | Published post categories; falls back to the notebook hierarchy when omitted |
+
+- All three fields are optional—include only what you want to override.
+- `tags` and `categories` support inline lists (`[a, b]` or `a, b`) as well as multi-line YAML lists (`- a`). Use `tags: []` or `categories: []` to explicitly clear them.
+- `title` may contain colons (for example, `title: Design Patterns: Creational`).
+- Matching surrounding quotes are stripped automatically; unknown fields are ignored and logged as warnings.
+- Directive examples inside fenced code blocks (` ``` ` / `~~~`) are ignored, and only the first directive block in a note takes effect.
+
+### Notes
+
+- Hexo interprets `categories` as a hierarchy (each item is a child of the previous one), matching the default notebook hierarchy behavior. Provide a single item for a top-level category.
+- `categories` does not apply when using Hugo, as the Hugo output metadata does not include a `categories` field.
+- File names and permalinks are based on the note ID, so changing `title` does not break existing links.
+- Avoid putting `-->` inside a directive block, as it terminates the HTML comment early.
+
 ## Configuration
 
 Since Hexo is used for rendering, you can configure it in the created GitHub repository. The theme currently used is Fluid, and you can modify the corresponding theme settings.
