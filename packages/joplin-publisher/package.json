@@ -5,12 +5,20 @@
     "joplin-plugin"
   ],
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rxliuli/joplin-utils.git",
+    "directory": "packages/joplin-publisher"
+  },
   "files": [
     "publish",
     "images",
     "plugin.config.json"
   ],
   "type": "module",
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "init": "pnpm build",
     "dev": "jpl",

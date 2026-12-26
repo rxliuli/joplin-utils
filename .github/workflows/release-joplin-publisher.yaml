@@ -1,0 +1,75 @@
+env:
+  DIRECTORY: packages/joplin-publisher
+  PROJECT_NAME: joplin-publisher
+
+name: Release joplin-publisher
+
+# Publishes joplin-plugin-joplin-publisher to npm whenever its version changes,
+# via npm's OIDC Trusted Publishing — no NPM_TOKEN secret to store or rotate.
+# Requires a Trusted Publisher configured on npmjs.com for
+# joplin-plugin-joplin-publisher, pointing at this repo, this workflow file,
+# and the npm-publish environment.
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'packages/joplin-publisher/package.json'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  id-token: write
+
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      changed: ${{ steps.version.outputs.changed }}
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+      - name: Check version change
+        id: version
+        uses: rxliuli/version-check@v1
+        with:
+          file: ${{ env.DIRECTORY }}/package.json
+
+  release:
+    needs: version
+    # workflow_dispatch force-publishes: the retry path when the bump
+    # commit's run failed for unrelated reasons (npm rejects true republishes).
+    if: needs.version.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: npm-publish
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org/
+          cache: 'pnpm'
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Build, typecheck, and test
+        run: |
+          pnpm --filter joplin-plugin-joplin-publisher... build
+          pnpm --filter joplin-plugin-joplin-publisher exec tsc --noEmit
+          pnpm --filter joplin-plugin-joplin-publisher test
+      - name: Publish to npm
+        # Detached-HEAD checkout fails pnpm's default git checks (branch,
+        # clean tree) even though the CI checkout already guarantees both.
+        run: pnpm --filter joplin-plugin-joplin-publisher publish --access public --no-git-checks
+      - name: Create Release
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: '${{ env.PROJECT_NAME }}@${{ needs.version.outputs.version }}'
+          name: '${{ env.PROJECT_NAME }}@${{ needs.version.outputs.version }}'
+          draft: false
+          prerelease: false
+          files: |
+            ${{ env.DIRECTORY }}/publish/rxliuli.joplin-publisher.jpl
